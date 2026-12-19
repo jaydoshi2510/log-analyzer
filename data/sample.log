@@ -1,0 +1,51 @@
+2026-12-19 08:02:11 INFO     [auth] Service started, version 2.4.1
+2026-12-19 08:03:44 INFO     [api] Health check passed in 42ms
+2026-12-19 08:15:02 INFO     [auth] User jane.doe signed in from 10.0.0.14
+2026-12-19 08:16:37 WARNING  [auth] Failed login for marcus.lee from 10.0.0.21 (attempt 2)
+2026-12-19 08:17:05 WARNING  [auth] Failed login for marcus.lee from 10.0.0.21 (attempt 3)
+2026-12-19 08:17:31 ERROR    [auth] Account locked for marcus.lee after 5 failed attempts
+2026-12-19 08:24:19 INFO     [api] GET /tickets 200 in 118ms
+2026-12-19 08:31:52 WARNING  [disk] Disk usage at 81% on /var/log
+2026-12-19 08:42:10 INFO     [sync] Microsoft 365 directory sync completed, 248 users
+2026-12-19 09:02:48 ERROR    [api] Upstream timeout after 3000ms calling inventory-service from 10.0.1.8
+2026-12-19 09:03:15 ERROR    [api] Upstream timeout after 5120ms calling inventory-service from 10.0.1.9
+2026-12-19 09:05:41 WARNING  [api] Slow response GET /reports took 2840ms
+2026-12-19 09:11:26 INFO     [auth] Password reset completed for sara.ahmed
+2026-12-19 09:18:03 ERROR    [db] Database connection refused to 10.0.2.15:5432
+2026-12-19 09:18:29 ERROR    [db] Database connection refused to 10.0.2.15:5432
+2026-12-19 09:19:02 INFO     [db] Database connection pool recovered, 12 connections
+2026-12-19 09:27:44 WARNING  [vpn] VPN gateway latency 240ms for user tom.becker
+2026-12-19 09:34:12 INFO     [api] POST /tickets 201 in 96ms
+2026-12-19 10:01:08 ERROR    [api] Upstream timeout after 3010ms calling inventory-service from 10.0.1.8
+2026-12-19 10:02:37 ERROR    [api] Upstream timeout after 4980ms calling inventory-service from 10.0.1.11
+2026-12-19 10:03:54 ERROR    [api] Upstream timeout after 3005ms calling inventory-service from 10.0.1.8
+2026-12-19 10:05:21 ERROR    [api] Upstream timeout after 6210ms calling inventory-service from 10.0.1.12
+2026-12-19 10:07:46 CRITICAL [api] Circuit breaker opened for inventory-service after 8 failures
+2026-12-19 10:09:13 WARNING  [queue] Ticket notification queue depth at 184 messages
+2026-12-19 10:12:58 INFO     [api] Circuit breaker half-open, probing inventory-service
+2026-12-19 10:14:30 INFO     [api] GET /inventory 200 in 210ms
+2026-12-19 10:22:17 ERROR    [auth] SSO token validation failed for nina.patel: token expired
+2026-12-19 10:23:01 INFO     [auth] User nina.patel signed in from 10.0.0.33
+2026-12-19 10:31:45 WARNING  [disk] Disk usage at 87% on /var/log
+2026-12-19 10:44:09 INFO     [sync] Microsoft 365 directory sync completed, 251 users
+2026-12-19 11:03:26 ERROR    [email] SMTP delivery failed for omar.haddad@example.com: mailbox full
+2026-12-19 11:15:52 INFO     [api] GET /tickets 200 in 104ms
+2026-12-19 11:28:14 WARNING  [auth] Failed login for alex.roy from 10.0.0.47 (attempt 1)
+2026-12-19 11:41:39 INFO     [backup] Nightly backup verified, 18.4 GB
+2026-12-19 12:02:07 ERROR    [api] Upstream timeout after 3340ms calling inventory-service from 10.0.1.9
+2026-12-19 12:19:55 INFO     [auth] User julia.kim signed in from 10.0.0.52
+2026-12-19 12:33:21 WARNING  [vpn] VPN gateway latency 310ms for user priya.sharma
+2026-12-19 13:04:48 ERROR    [db] Query timeout after 8000ms on table tickets
+2026-12-19 13:05:12 ERROR    [db] Query timeout after 8120ms on table tickets
+2026-12-19 13:06:03 WARNING  [db] Connection pool at 92% capacity
+2026-12-19 13:18:37 INFO     [db] Query latency back to normal, 64ms average
+2026-12-19 13:42:20 INFO     [api] POST /tickets 201 in 88ms
+2026-12-19 14:01:15 WARNING  [disk] Disk usage at 91% on /var/log
+2026-12-19 14:09:44 ERROR    [disk] Log rotation failed: no space left on device
+2026-12-19 14:12:02 INFO     [disk] Old logs archived, 6.2 GB freed
+2026-12-19 14:26:31 INFO     [auth] MFA enrollment completed for tom.becker
+2026-12-19 14:51:08 ERROR    [email] SMTP delivery failed for sara.ahmed@example.com: mailbox full
+2026-12-19 15:07:19 INFO     [sync] Microsoft 365 directory sync completed, 251 users
+2026-12-19 15:22:46 WARNING  [api] Slow response GET /reports took 3120ms
+2026-12-19 15:38:54 INFO     [api] GET /health 200 in 18ms
+--- log rotation marker, not a structured entry ---
