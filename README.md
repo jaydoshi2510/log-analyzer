@@ -4,16 +4,16 @@ A Python CLI that parses application/support log files and answers the first que
 
 ## The problem
 
-When users report "the app is down," the evidence is usually in a log file nobody wants to read line by line. The same failure also appears dozens of times with different IPs, timings, and user IDs, so a plain text search overcounts unique problems and hides the real pattern. This tool groups those repeats, counts by level and component, and shows the error pattern over time — the summary you would paste into an incident ticket.
+When users report "the app is down," the evidence is usually in a log file nobody wants to read line by line. The same failure also appears dozens of times with different IPs, timings, and user IDs, so a plain text search overcounts unique problems and hides the real pattern. This tool groups those repeats, counts by level and component, and shows the error pattern over time, the summary you would paste into an incident ticket.
 
 ## Features
 
-- **Tolerant parsing** — standard `2026-12-19 09:14:02 ERROR [api] message` lines, ISO timestamps, `WARN`/`FATAL` aliases, lines without timestamp/component; unrecognized lines are counted, never silently dropped
-- **Error grouping** — messages are normalized (numbers, IPs, emails, UUIDs, hex IDs become placeholders) so `Timeout after 3000ms for 10.0.0.5` and `Timeout after 5120ms for 10.0.0.9` count as one recurring pattern, with first/last seen and an example line
-- **Counts that matter** — by level, by component, error rate, warning count, unique error patterns
-- **Time patterns** — errors-by-hour bar chart in the terminal and the busiest error hour, to spot bursts vs. steady failures
-- **Filters + JSON** — `--level`, `--component`, `--top N`, and `--json` for piping into other tools
-- **Script-friendly exit code** — exits `1` when errors are present, `2` on unreadable files, so it can gate a cron/CI check; reads stdin with `-`
+- **Tolerant parsing**, standard `2026-12-19 09:14:02 ERROR [api] message` lines, ISO timestamps, `WARN`/`FATAL` aliases, lines without timestamp/component; unrecognized lines are counted, never silently dropped
+- **Error grouping**, messages are normalized (numbers, IPs, emails, UUIDs, hex IDs become placeholders) so `Timeout after 3000ms for 10.0.0.5` and `Timeout after 5120ms for 10.0.0.9` count as one recurring pattern, with first/last seen and an example line
+- **Counts that matter**, by level, by component, error rate, warning count, unique error patterns
+- **Time patterns**, errors-by-hour bar chart in the terminal and the busiest error hour, to spot bursts vs. steady failures
+- **Filters + JSON**, `--level`, `--component`, `--top N`, and `--json` for piping into other tools
+- **Script-friendly exit code**, exits `1` when errors are present, `2` on unreadable files, so it can gate a cron/CI check; reads stdin with `-`
 
 ## Tech
 
@@ -132,4 +132,4 @@ Log-driven troubleshooting and root-cause habits from application support: separ
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
