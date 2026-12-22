@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from log_analyzer.analyzer import analyze, format_report
+from log_analyzer.analyzer import analyze, format_csv, format_report
 from log_analyzer.parser import normalize_message, parse_line, parse_lines
 
 SAMPLE = os.path.join(os.path.dirname(__file__), "..", "data", "sample.log")
@@ -112,6 +112,23 @@ class TestCliOnSample(unittest.TestCase):
         summary = json.loads(result.stdout)
         self.assertEqual(summary["top_errors"][0]["count"], 7)
         self.assertEqual(len(summary["top_errors"]), 3)
+
+    def test_sample_csv_export(self):
+        result = self.run_cli("data/sample.log", "--csv", "--top", "3")
+        lines = result.stdout.strip().splitlines()
+        self.assertEqual(lines[0], "rank,count,components,message,first_seen,last_seen")
+        self.assertEqual(len(lines), 4)  # header plus 3 patterns
+        self.assertTrue(lines[1].startswith("1,7,api,"))
+        self.assertIn("Upstream timeout", lines[1])
+
+    def test_format_csv_empty_summary(self):
+        self.assertEqual(format_csv(analyze([])),
+                         "rank,count,components,message,first_seen,last_seen")
+
+    def test_format_csv_quotes_commas_in_message(self):
+        entries = parse_lines(["2026-12-19 10:00:00 ERROR [api] Failed, retrying now"])
+        output = format_csv(analyze(entries))
+        self.assertIn('"Failed, retrying now"', output)
 
     def test_missing_file(self):
         result = self.run_cli("data/does-not-exist.log")
