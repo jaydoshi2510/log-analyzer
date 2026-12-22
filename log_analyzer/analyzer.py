@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import io
 from collections import Counter
 
 from .parser import LEVELS, LogEntry, normalize_message
@@ -128,3 +130,24 @@ def format_report(summary: dict, source: str = "") -> str:
     else:
         lines.append("  (no timestamps found)")
     return "\n".join(lines)
+
+
+def format_csv(summary: dict) -> str:
+    """Render top error patterns as CSV for spreadsheets and trend tracking.
+
+    Columns: rank, count, components, message, first_seen, last_seen.
+    Components are joined with a semicolon so the field stays one column.
+    """
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(["rank", "count", "components", "message", "first_seen", "last_seen"])
+    for rank, error in enumerate(summary["top_errors"], start=1):
+        writer.writerow([
+            rank,
+            error["count"],
+            ";".join(error["components"]),
+            error["message"],
+            error["first_seen"] or "",
+            error["last_seen"] or "",
+        ])
+    return buffer.getvalue().rstrip("\n")

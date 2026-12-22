@@ -5,6 +5,7 @@ Examples:
     python3 -m log_analyzer.cli data/sample.log --top 3
     python3 -m log_analyzer.cli data/sample.log --level ERROR
     python3 -m log_analyzer.cli data/sample.log --json
+    python3 -m log_analyzer.cli data/sample.log --csv > top-errors.csv
     cat app.log | python3 -m log_analyzer.cli -
 """
 
@@ -14,7 +15,7 @@ import argparse
 import json
 import sys
 
-from .analyzer import analyze, format_report
+from .analyzer import analyze, format_csv, format_report
 from .parser import parse_file, parse_lines
 
 
@@ -31,6 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--component", help="Only include entries from this component, e.g. auth")
     parser.add_argument("--json", action="store_true",
                         help="Output the summary as JSON instead of a text report")
+    parser.add_argument("--csv", action="store_true",
+                        help="Output top error patterns as CSV for spreadsheets")
     args = parser.parse_args(argv)
 
     try:
@@ -50,7 +53,9 @@ def main(argv: list[str] | None = None) -> int:
         entries = [e for e in entries if e.component == args.component.lower()]
 
     summary = analyze(entries, top=max(args.top, 0))
-    if args.json:
+    if args.csv:
+        print(format_csv(summary))
+    elif args.json:
         print(json.dumps(summary, indent=2))
     else:
         print(format_report(summary, source=source))
