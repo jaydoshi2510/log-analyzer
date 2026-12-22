@@ -12,7 +12,7 @@ When users report "the app is down," the evidence is usually in a log file nobod
 - **Error grouping**, messages are normalized (numbers, IPs, emails, UUIDs, hex IDs become placeholders) so `Timeout after 3000ms for 10.0.0.5` and `Timeout after 5120ms for 10.0.0.9` count as one recurring pattern, with first/last seen and an example line
 - **Counts that matter**, by level, by component, error rate, warning count, unique error patterns
 - **Time patterns**, errors-by-hour bar chart in the terminal and the busiest error hour, to spot bursts vs. steady failures
-- **Filters + JSON**, `--level`, `--component`, `--top N`, and `--json` for piping into other tools
+- **Filters, JSON, and CSV**, `--level`, `--component`, `--top N`, `--json` for piping into other tools, and `--csv` to export top error patterns for a spreadsheet or trend tracking
 - **Script-friendly exit code**, exits `1` when errors are present, `2` on unreadable files, so it can gate a cron/CI check; reads stdin with `-`
 
 ## Tech
@@ -96,6 +96,7 @@ More options:
 python3 -m log_analyzer.cli data/sample.log --top 3          # fewer patterns
 python3 -m log_analyzer.cli data/sample.log --component auth # one component only
 python3 -m log_analyzer.cli data/sample.log --level ERROR --json
+python3 -m log_analyzer.cli data/sample.log --csv > top-errors.csv
 cat /var/log/app.log | python3 -m log_analyzer.cli -         # stdin
 ```
 
@@ -105,7 +106,7 @@ cat /var/log/app.log | python3 -m log_analyzer.cli -         # stdin
 python3 -m unittest discover -s tests -v
 ```
 
-15 tests covering parsing variants, message normalization/grouping, counts and error rate, busiest-hour detection, empty input, JSON output, and CLI exit codes against the sample log.
+18 tests covering parsing variants, message normalization/grouping, counts and error rate, busiest-hour detection, empty input, JSON and CSV output, and CLI exit codes against the sample log.
 
 ## Project structure
 
@@ -128,7 +129,6 @@ Log-driven troubleshooting and root-cause habits from application support: separ
 
 - Multi-line stack-trace folding
 - `--since` / `--until` time-window filters
-- CSV export of top error patterns for trend tracking
 
 ## License
 
